@@ -25,7 +25,7 @@ button{cursor:pointer;min-height:48px;border:0;border-radius:99px;padding:10px 2
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chick" viewBox="0 0 120 140"><path d="M46 124v12m-8 0h16M72 124v12m-8 0h16" stroke="#d9612f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M60 38c30 0 48 24 48 50s-20 40-48 40-48-14-48-40 18-50 48-50z" fill="#ffc94d"/><path d="M84 45c15 9 24 26 24 43 0 26-20 40-48 40-14 0-26-3-35-10 50 6 74-26 59-73z" fill="#efaa2c"/><path d="M80 82c18-4 28 8 22 22-14 6-26-4-22-22z" fill="#d98f1c"/><circle cx="38" cy="72" r="5.5" fill="#12282a"/><circle cx="66" cy="72" r="5.5" fill="#12282a"/><circle cx="40" cy="70" r="1.8" fill="#fff"/><circle cx="68" cy="70" r="1.8" fill="#fff"/><path d="M43 81h18l-9 12z" fill="#ff7a3d"/><circle cx="28" cy="84" r="6" fill="#ff9b8f"/><circle cx="76" cy="84" r="6" fill="#ff9b8f"/><path d="M36 42 62 6l16 38c-12-8-30-8-42-2z" fill="#ff6152"/><path d="M62 6l16 38c-5-3-9-5-14-6z" fill="#c93a2d"/><circle cx="62" cy="8" r="7" fill="#fff4ef"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chick" viewBox="0 0 120 140"><path d="M46 124v12m-8 0h16M72 124v12m-8 0h16" stroke="#d9612f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M60 38c30 0 48 24 48 50s-20 40-48 40-48-14-48-40 18-50 48-50z" fill="#ffc94d"/><path d="M84 45c15 9 24 26 24 43 0 26-20 40-48 40-14 0-26-3-35-10 50 6 74-26 59-73z" fill="#efaa2c"/><path d="M80 82c18-4 28 8 22 22-14 6-26-4-22-22z" fill="#d98f1c"/><circle cx="38" cy="72" r="5.5" fill="#12282a"/><circle cx="66" cy="72" r="5.5" fill="#12282a"/><circle cx="40" cy="70" r="1.8" fill="#fff"/><circle cx="68" cy="70" r="1.8" fill="#fff"/><path d="M43 81h18l-9 12z" fill="#ff7a3d"/><circle cx="28" cy="84" r="6" fill="#ff9b8f"/><circle cx="76" cy="84" r="6" fill="#ff9b8f"/><path d="M36 42 62 6l16 38c-12-8-30-8-42-2z" style="fill:var(--hat,#ff6152)"/><path d="M62 6l16 38c-5-3-9-5-14-6z" style="fill:var(--hat2,#c93a2d)"/><circle cx="62" cy="8" r="7" fill="#fff4ef"/></symbol></svg>
 
 <style>
 #gate{position:relative;min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:26px;padding:32px 20px;text-align:center;overflow:hidden;transition:opacity .6s}
@@ -55,12 +55,44 @@ button{cursor:pointer;min-height:48px;border:0;border-radius:99px;padding:10px 2
 #gate.open .sheet{transform:translateY(-46%)}
 .pip{right:-10px;bottom:-26px;width:88px;height:102px;z-index:5}
 #gate.no #env{animation:shake .4s}
+#env{isolation:isolate}
+#gate .ck{cursor:pointer}
+.peep{z-index:-1;width:74px;height:86px;left:16%;top:-62px;--hat:#fff4ef;--hat2:#e9a598;animation:peep 5s ease-in-out infinite}
+.side{z-index:-1;width:70px;height:82px;right:-40px;top:20%;--hat:#ffc94d;--hat2:#d98f1c;animation:side 6.500s ease-in-out infinite}
+@keyframes peep{0%,12%,100%{transform:translateY(74px)}24%,60%{transform:none}30%,42%{transform:rotate(-7deg)}36%,48%{transform:rotate(7deg)}72%{transform:translateY(74px)}}
+@keyframes side{0%,40%,100%{transform:translateX(-66px) rotate(0)}52%,84%{transform:rotate(16deg)}60%,76%{transform:rotate(9deg)}}
+#gate.open .peep,#gate.open .side{opacity:0;animation:none}
+#left{position:relative;width:min(100%,360px)}
+#left p{font-size:19px}
+#left .clock{margin-top:8px}
+#left .clock b{font-size:clamp(42px,12.500vw,60px)}
+#yard{position:relative;align-self:stretch;margin:auto -20px 0;background:linear-gradient(var(--deep),var(--deep)) bottom/100% 32px no-repeat}
+#yard svg{display:block;width:min(100%,460px);height:auto;margin:auto;overflow:visible}
+#yard .a{transform-box:fill-box;transform-origin:50% 100%}
+.nib{animation:nib .7s ease-in-out infinite alternate}@keyframes nib{to{transform:rotate(6deg)}}
+.hop{animation:hop 2s infinite}.hop.b{animation-delay:-1s}
+@keyframes hop{0%,30%,100%{transform:none}6%{transform:scale(1.08,.88)}16%{transform:translateY(-20px) scale(.96,1.05)}}
+.bx{animation:bx 1s linear infinite alternate}@keyframes bx{from{transform:translateX(0)}to{transform:translateX(86px)}}
+.by{animation:by .5s cubic-bezier(.2,.6,.4,1) infinite alternate}@keyframes by{to{transform:translateY(-58px)}}
+.bite{opacity:0;animation:bite 8s steps(1) infinite}.bite:first-child{opacity:1}
+@keyframes bite{0%{opacity:1}25%,100%{opacity:0}}
+.say{position:absolute;z-index:9;background:var(--paper);color:var(--ink);font:600 24px/1 Caveat,cursive;padding:9px 14px 11px;border-radius:16px;pointer-events:none;white-space:nowrap;animation:say 1.500s forwards}
+@keyframes say{0%{opacity:0;transform:translate(-50%,-60%) scale(.5)}14%{opacity:1;transform:translate(-50%,-120%) scale(1)}75%{opacity:1;transform:translate(-50%,-135%)}100%{opacity:0;transform:translate(-50%,-165%)}}
+#gate.wait{display:flex;flex-direction:column;align-items:center;gap:14px;padding:clamp(22px,4.500vh,60px) 20px 0}
+#gate.wait h1{font-size:clamp(28px,7.400vw,46px)}
+#gate.wait #env{width:min(62vw,280px);aspect-ratio:1/.72;margin-top:66px}
+#gate.wait form,#gate.wait .pip,#gate.wait #msg,#gate.wait .sky g:nth-child(n+3){display:none}
+#gate.wait .sky g:nth-child(1){transform:translate(-26px,350px)}#gate.wait .sky g:nth-child(2){transform:translate(34px,440px)}
+#gate:not(.wait) #left,#gate:not(.wait) #yard,#gate:not(.wait) .side,#gate:not(.wait) .peep{display:none}
 @keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
 </style>
-<div id="gate">
+<div id="gate" class="wait">
   <svg class="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="burst"></svg>
   <h1>Fallous, this one's for you</h1>
+  <div id="left"><p>It opens at 00:00</p>
+  <div class="clock" role="timer"><div><b id="wh">0</b>hours</div><div><b id="wm">0</b>minutes</div><div><b id="ws">0</b>seconds</div></div></div>
   <div id="env">
+    <svg class="peep ck" aria-hidden="true"><use href="#chick"/></svg><svg class="side ck" aria-hidden="true"><use href="#chick"/></svg>
     <div class="back"></div>
     <div class="sheet">for you</div>
     <div class="front"><i></i><i></i><i></i></div>
@@ -74,6 +106,14 @@ button{cursor:pointer;min-height:48px;border:0;border-radius:99px;padding:10px 2
     </form>
   </div>
   <p id="msg" role="status">Four digits. You know this one.</p>
+  <div id="yard" aria-hidden="true"><svg viewBox="0 0 400 166">
+    <path d="M100 146h74l-8 12h-58z" fill="#c93a2d"/><path d="M100 146h74v-5h-74z" fill="#ff6152"/>
+    <g class="ck a nib"><g transform="translate(96 52) scale(-1 1)"><svg width="88" height="103"><use href="#chick"/></svg></g></g>
+    <g transform="translate(77 111) rotate(-6)"><g class="bite" style="animation-delay:0s"><path d="M0 0 58-24V24z" fill="#fff0b8"/><path d="M58-24Q66 0 58 24" fill="none" stroke="#c9803a" stroke-width="10" stroke-linecap="round"/><circle cx="26" cy="1" r="5.500" fill="#c93a2d"/><circle cx="44" cy="-8" r="5.500" fill="#c93a2d"/><circle cx="45" cy="9" r="5.500" fill="#c93a2d"/></g><g class="bite" style="animation-delay:-6s"><path d="M17-7 58-24V24L17 7q7-3 3-7 4-4-3-7z" fill="#fff0b8"/><path d="M58-24Q66 0 58 24" fill="none" stroke="#c9803a" stroke-width="10" stroke-linecap="round"/><circle cx="28" cy="1" r="5.500" fill="#c93a2d"/><circle cx="44" cy="-8" r="5.500" fill="#c93a2d"/><circle cx="45" cy="9" r="5.500" fill="#c93a2d"/></g><g class="bite" style="animation-delay:-4s"><path d="M34-14 58-24V24L34 14q8-6 3-14 5-8-3-14z" fill="#fff0b8"/><path d="M58-24Q66 0 58 24" fill="none" stroke="#c9803a" stroke-width="10" stroke-linecap="round"/><circle cx="46" cy="-9" r="5.500" fill="#c93a2d"/><circle cx="47" cy="9" r="5.500" fill="#c93a2d"/></g><g class="bite" style="animation-delay:-2s"><path d="M50-20 58-24V24L50 20q6-20 0-40z" fill="#fff0b8"/><path d="M58-24Q66 0 58 24" fill="none" stroke="#c9803a" stroke-width="10" stroke-linecap="round"/></g></g>
+    <g class="ck a hop" style="--hat:#fff4ef;--hat2:#e9a598"><g transform="translate(264 76) scale(-1 1)"><svg width="68" height="79"><use href="#chick"/></svg></g></g>
+    <g class="ck a hop b" style="--hat:#17646a;--hat2:#0c3f43"><svg x="328" y="76" width="68" height="79"><use href="#chick"/></svg></g>
+    <g transform="translate(254 112)"><g class="bx"><g class="by"><circle r="13" fill="#ff6152"/><path d="M-12-5Q0 3 12-5M-12 5Q0 13 12 5" fill="none" stroke="#fff4ef" stroke-width="3"/></g></g></g>
+  </svg></div>
 </div>
 
 <main id="page" hidden></main>
@@ -83,7 +123,24 @@ button{cursor:pointer;min-height:48px;border:0;border-radius:99px;padding:10px 2
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* still fireworks behind the envelope */
 $('burst').innerHTML = [[62,62,62,'#ff6152'],[338,70,48,'#ffd6cc'],[340,748,66,'#ff6152'],[60,760,48,'#ffd6cc']].map(([x,y,r,c]) =>
-  Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,k=i%2?.72:1;return `<path d="M${x+Math.cos(a)*r*.35} ${y+Math.sin(a)*r*.35}L${x+Math.cos(a)*r*k} ${y+Math.sin(a)*r*k}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}).join('')).join('');
+  '<g>'+Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,k=i%2?.72:1;return `<path d="M${x+Math.cos(a)*r*.35} ${y+Math.sin(a)*r*.35}L${x+Math.cos(a)*r*k} ${y+Math.sin(a)*r*k}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}).join('')+'</g>').join('');
+
+/* before midnight in Tunis: a countdown and some chicks. Add #preview to the address to skip it */
+const midnight = Date.UTC(2026,11,31,23), skip = () => location.hash === '#preview';
+const hold = () => {
+  const s = Math.ceil((midnight - Date.now())/1000);
+  if (s <= 0 || skip()) { $('gate').classList.remove('wait'); return; }
+  $('wh').textContent = Math.floor(s/3600); $('wm').textContent = String(Math.floor(s/60)%60).padStart(2,'0'); $('ws').textContent = String(s%60).padStart(2,'0');
+  setTimeout(hold, 250);
+};
+hold(); addEventListener('hashchange', () => { if (skip()) $('gate').classList.remove('wait'); });
+const words = ['piou!','piou piou!','not yet!','pizza?','00:00, be patient','no peeking!','piou?']; let w = 0;
+$('gate').addEventListener('click', e => {
+  if (!e.target.closest('.ck')) return;
+  const b = document.createElement('div'), g = $('gate').getBoundingClientRect(); b.className = 'say'; b.textContent = words[w++ % words.length];
+  b.style.left = Math.min(g.width-85, Math.max(85, e.clientX-g.left))+'px'; b.style.top = e.clientY-g.top+'px';
+  $('gate').append(b); setTimeout(() => b.remove(), 1500);
+});
 
 /* the letter is encrypted in letter.bin; the four digits are the key */
 const file = fetch('letter.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); });
