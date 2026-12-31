@@ -220,7 +220,7 @@ $('gate').addEventListener('click', e => {
 });
 
 /* the letter is encrypted in letter.bin; the four digits are the key */
-const file = fetch('letter.bin?v=498aa7a563', {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); });
+const file = fetch('letter.bin?v=c636ea3b23', {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); });
 file.catch(() => {});
 let busy = false;
 const unlock = async code => {
